@@ -1,0 +1,108 @@
+/* ==========================================================================
+   PALLAVI GONJARI — WARM TACTILE EDITORIAL DESIGN TOKENS
+   Dual theme toggled via hanging walnut pull cord:
+   - Dark (default): Warm Espresso Charcoal (#1e1b19) & Warm Ivory (#ece8e1)
+   - Light:          Warm Gallery Linen (#ebe7e1) & Charcoal Ink (#181615)
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1e1b19;
+  --bg-deep: #110f0e;
+  --bg-elev: #262220;
+  --surface: #25211f;
+  --surface-soft: rgba(236, 232, 225, 0.045);
+  --surface-glass: rgba(30, 27, 25, 0.82);
+
+  --ink: #ece8e1;
+  --ink-muted: #9a948d;
+  --ink-dim: #625c57;
+
+  --line: rgba(236, 232, 225, 0.12);
+  --line-strong: rgba(236, 232, 225, 0.24);
+
+  --cta-bg: #ece8e1;
+  --cta-ink: #181615;
+  --cta-circle-bg: #181615;
+  --cta-circle-ink: #ece8e1;
+
+  --sage: #7fa672;
+  --sage-glow: rgba(127, 166, 114, 0.28);
+  --brass: #d4b66a;
+  --brass-dark: #937534;
+
+  --story-glow-a: rgba(155, 92, 48, 0.15);
+  --story-glow-b: rgba(82, 108, 150, 0.13);
+  --story-dot-color: rgba(236, 232, 225, 0.065);
+
+  --shadow-card: 0 30px 70px -20px rgba(0, 0, 0, 0.58);
+  --shadow-notepad: 0 28px 50px -16px rgba(0, 0, 0, 0.65);
+
+  --footer-bg: #110f0e;
+  --footer-ink: #ece8e1;
+  --footer-muted: #8c867f;
+  --footer-line: rgba(236, 232, 225, 0.1);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ebe7e1;
+  --bg-deep: #dfd9d0;
+  --bg-elev: #f5f2ec;
+  --surface: #f4f0ea;
+  --surface-soft: rgba(24, 22, 21, 0.045);
+  --surface-glass: rgba(235, 231, 225, 0.85);
+
+  --ink: #181615;
+  --ink-muted: #5d5752;
+  --ink-dim: #8c857e;
+
+  --line: rgba(24, 22, 21, 0.12);
+  --line-strong: rgba(24, 22, 21, 0.24);
+
+  --cta-bg: #181615;
+  --cta-ink: #f5f2ec;
+  --cta-circle-bg: #f5f2ec;
+  --cta-circle-ink: #181615;
+
+  --sage: #4e7343;
+  --sage-glow: rgba(78, 115, 67, 0.24);
+  --brass: #b89444;
+  --brass-dark: #7a5d22;
+
+  --story-glow-a: rgba(214, 152, 108, 0.18);
+  --story-glow-b: rgba(116, 146, 194, 0.14);
+  --story-dot-color: rgba(24, 22, 21, 0.065);
+
+  --shadow-card: 0 26px 56px -22px rgba(24, 22, 21, 0.18);
+  --shadow-notepad: 0 24px 44px -18px rgba(24, 22, 21, 0.26);
+
+  --footer-bg: #171412;
+  --footer-ink: #ece8e1;
+  --footer-muted: #98918a;
+  --footer-line: rgba(236, 232, 225, 0.12);
+}
+
+:root {
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-h: 82px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-sheet: 32px;
+  --r-pill: 999px;
+
+  --z-base: 1;
+  --z-nav: 60;
+  --z-cord: 75;
+  --z-top: 70;
+  --z-modal: 140;
+}

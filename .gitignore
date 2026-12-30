@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+dist-ssr/
+
+# Local backup & env
+backup_static/
+.env
+.env.local
+.env.*.local
+
+# Unused root legacy & scratch assets (kept locally, excluded from repo)
+/hero_illustration.jpg
+/hero_illustration.png
+/profile_ai_enhanced.png
+/profile_backup.jpg
+/profile_enhanced.jpg
+/profile_square.png
+/profile_square.jpg
+/profile_full.png
+/profile.jpg
+/Screenshot 2026-11-04 155150_edited.png
+/style.css
+/script.js
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
