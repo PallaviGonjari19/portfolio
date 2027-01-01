@@ -166,7 +166,7 @@ export default function Contact({ onOpenConsole, onNavigate }) {
           </div>
 
           <div className="fs-bottom">
-            <span>&copy; 2026 {PROFILE.fullName}</span>
+            <span>&copy; {new Date().getFullYear()} {PROFILE.fullName}</span>
             <button type="button" className="fs-backtop" onClick={scrollTop}>
               Back to top &uarr;
             </button>

@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Database, Layers, FileDown } from 'lucide-react';
 import { PROJECTS, EXPERIENCE, EDUCATION, CERTIFICATIONS, PROFILE } from '../data/portfolioData';
 
+const getProject = (id) => PROJECTS.find((p) => p.id === id);
+
 /**
  * Interactive Exhibition Artifacts — REAL working controls built from Pallavi's
  * verified project architectures & metrics. Zero fake laptop mockups, zero blur blobs.
@@ -16,7 +18,7 @@ export default function MonitorMockup({ id }) {
 
 /* 01 — Interactive 3-Stage Complaint Lifecycle Stepper (GRV-104) */
 function GrievioArtifact() {
-  const stages = PROJECTS[0].preview.stages;
+  const stages = getProject('grievio')?.preview?.stages || [];
   const [active, setActive] = useState(0);
   const current = stages[active];
   const endpoints = [
@@ -111,7 +113,7 @@ function GrievioArtifact() {
 
 /* 02 — Interactive Recorded Model Accuracy Ledger */
 function NlpArtifact() {
-  const categories = PROJECTS[1].preview.categories;
+  const categories = getProject('cyberbullying')?.preview?.categories || [];
   const [active, setActive] = useState(2); // Start on peak 99.58%
   const current = categories[active];
   const pipeline = ['Raw Text', 'Cleaning', 'TF-IDF', 'Logistic Reg.', '6 Labels'];
@@ -190,7 +192,7 @@ function NlpArtifact() {
 
 /* 03 — Interactive Logistics Delay Signals & Star Schema Explorer */
 function LogisticsArtifact() {
-  const signals = PROJECTS[2].preview.signals;
+  const signals = getProject('logistics')?.preview?.signals || [];
   const [active, setActive] = useState(5); // Start on peak Weekend Surge
   const current = signals[active];
 

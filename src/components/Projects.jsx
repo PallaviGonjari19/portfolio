@@ -4,10 +4,13 @@ import { Check, ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, FileDown } fr
 import { PROJECTS, PROFILE } from '../data/portfolioData';
 import MonitorMockup from './MonitorMockup';
 
+const getProjectById = (id) => PROJECTS.find((p) => p.id === id) || null;
+const DRAGON_WAY = getProjectById('dragon-way');
+
 const DOOR_ITEMS = [
   {
     id: 'grievio',
-    num: '01',
+    num: '02',
     plaque: 'GRIEVIO\nPLATFORM',
     roomTitle: 'Grievio',
     roomLead:
@@ -16,7 +19,7 @@ const DOOR_ITEMS = [
     title: 'Grievio — Complaint Suite',
     tagline: 'END TO END, FROM SUBMISSION TO RESOLUTION',
     color: '#1d2d44',
-    project: PROJECTS[0],
+    project: getProjectById('grievio'),
     checklist: [
       'React.js web interface paired with Django REST APIs',
       'User authentication, sessions & JWT protection',
@@ -27,7 +30,7 @@ const DOOR_ITEMS = [
   },
   {
     id: 'cyberbullying',
-    num: '02',
+    num: '03',
     plaque: 'NLP SAFETY\nENGINE',
     roomTitle: 'Toxicity ML',
     roomLead:
@@ -36,7 +39,7 @@ const DOOR_ITEMS = [
     title: 'Cyberbullying Detection',
     tagline: 'REAL-TIME MODERATION POWERED BY ML & NLP',
     color: '#4e2d3f',
-    project: PROJECTS[1],
+    project: getProjectById('cyberbullying'),
     checklist: [
       'NLP preprocessing & text normalization pipeline',
       'TF-IDF vectorization + Logistic Regression model',
@@ -47,7 +50,7 @@ const DOOR_ITEMS = [
   },
   {
     id: 'logistics',
-    num: '03',
+    num: '04',
     plaque: 'LOGISTICS\nINSIGHTS',
     roomTitle: 'Logistics BI',
     roomLead:
@@ -56,7 +59,7 @@ const DOOR_ITEMS = [
     title: 'Logistics Delay Analyzer',
     tagline: 'DIMENSIONAL MODELING & INTERACTIVE TABLEAU',
     color: '#4c5f48',
-    project: PROJECTS[2],
+    project: getProjectById('logistics'),
     checklist: [
       'Modeled 50,000+ delivery records into clean analytics',
       'Star Schema architecture: 1 Fact + 7 Dimensions',
@@ -67,7 +70,7 @@ const DOOR_ITEMS = [
   },
   {
     id: 'profile',
-    num: '04',
+    num: '05',
     plaque: 'CAREER &\nDOSSIER',
     roomTitle: 'Pallavi G.',
     roomLead:
@@ -195,12 +198,122 @@ export default function Projects({ onOpenCase }) {
         <div className="doors-heading-block">
           <p className="doors-eyebrow">
             <span className="dot-sage" aria-hidden="true" />
-            <span>GALLERY CORRIDOR &middot; 04 ROOMS</span>
+            <span>SELECTED WORK &middot; 01 FEATURED &middot; 04 ROOMS</span>
           </p>
           <h2 className="doors-title">
             Step inside what I&rsquo;ve <em className="doors-title-serif">built.</em>
           </h2>
-          <p className="doors-hint">Hover a door to inspect &middot; Click to step inside</p>
+          <p className="doors-hint">Live industry deployment first, followed by interactive project rooms below.</p>
+        </div>
+
+        {/* FEATURED #01 — DRAGON WAY (Real-World Industry Project with Desktop + Mobile Preview) */}
+        {DRAGON_WAY && (
+          <motion.article
+            className="dw-featured"
+            aria-label="Featured industry project: Dragon Way"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="dw-copy">
+              <div className="dw-badges">
+                <span className="dw-badge-live">
+                  <span className="dw-live-dot" aria-hidden="true" />
+                  <span>Live Production</span>
+                </span>
+                <span className="dw-badge-type">{DRAGON_WAY.projectType}</span>
+              </div>
+
+              <span className="dw-kicker">
+                {DRAGON_WAY.number} &middot; {DRAGON_WAY.category}
+              </span>
+              <h3 className="dw-title">{DRAGON_WAY.name}</h3>
+              <p className="dw-role">
+                Role: <strong>{DRAGON_WAY.role}</strong> &middot; Contributing developer
+              </p>
+              <p className="dw-desc">{DRAGON_WAY.summary}</p>
+
+              <div className="dw-stack" aria-label="Dragon Way technology stack">
+                {DRAGON_WAY.stack.map((tech) => (
+                  <span key={tech} className="dw-tech-badge">{tech}</span>
+                ))}
+              </div>
+
+              <div className="dw-actions">
+                <a
+                  href={DRAGON_WAY.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-cta-primary dw-cta-live"
+                >
+                  <span>View Live Website</span>
+                  <span className="cta-circle" aria-hidden="true">
+                    <ArrowUpRight size={15} strokeWidth={2.2} />
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  className="pill-cta-ghost dw-cta-case"
+                  onClick={() => onOpenCase(DRAGON_WAY)}
+                >
+                  <span>View Case Study</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Realistic Browser + Overlapping Mobile Mockup with REAL WebP screenshots */}
+            <div
+              className="dw-showcase"
+              role="button"
+              tabIndex={0}
+              onClick={() => onOpenCase(DRAGON_WAY)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onOpenCase(DRAGON_WAY);
+                }
+              }}
+              aria-label="Open Dragon Way case study and website screenshots"
+            >
+              <div className="dw-browser">
+                <div className="dw-browser-bar" aria-hidden="true">
+                  <div className="dw-win-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="dw-address-bar">dragonwayindia.com</div>
+                </div>
+                <div className="dw-browser-screen">
+                  <img
+                    src={DRAGON_WAY.preview.desktopHero}
+                    alt="Dragon Way live desktop storefront screenshot"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <div className="dw-phone" aria-hidden="true">
+                <div className="dw-phone-notch" />
+                <div className="dw-phone-screen">
+                  <img
+                    src={DRAGON_WAY.preview.mobileHero}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.article>
+        )}
+
+        <div className="doors-subhead">
+          <span>MORE PROJECTS &amp; DOSSIER</span>
+          <span className="doors-subhead-hint">Hover a door to inspect &middot; Click to step inside</span>
         </div>
 
         {/* STAGE 1 — 4 Matte Fluted Arched Doors Hallway */}

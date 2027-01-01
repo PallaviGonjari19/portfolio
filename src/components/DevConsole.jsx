@@ -89,9 +89,11 @@ export default function DevConsole({ open, onClose }) {
         ).join('\n');
         break;
       case 'projects':
-        response = PROJECTS.map(
-          (p) => `${p.number}. ${p.name} (${p.date})\n    → ${p.links.github}`
-        ).join('\n');
+        response = PROJECTS.map((p) => {
+          const link = p.links.github || p.links.live || 'Internal';
+          const tag = p.isPrivateIndustry ? ' · Private Industry' : '';
+          return `${p.number}. ${p.name} (${p.date}${tag})\n    → ${link}`;
+        }).join('\n');
         break;
       case 'experience':
         response = EXPERIENCE.map(
@@ -226,14 +228,19 @@ export default function DevConsole({ open, onClose }) {
               }}
             >
               <span className="dc-prompt">&gt;</span>
+              <label htmlFor="dev-console-command-input" className="sr-only">
+                Developer console command
+              </label>
               <input
+                id="dev-console-command-input"
+                name="command"
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder='Type a command (try "help", "projects", "github")'
-                aria-label="Command input"
+                aria-label="Developer console command"
                 autoComplete="off"
                 spellCheck={false}
               />
