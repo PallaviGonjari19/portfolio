@@ -1,33 +1,37 @@
 # PROJECT_ANALYSIS.md
 
 ## Project Overview
-Warm-tactile editorial portfolio for **Pallavi Gonjari** (Full Stack Developer & Computer Engineer, Pune, India), built with **React 19 + Vite 6** and inspired by warm minimalist gallery craft. Features a dual theme toggled via a persistent hanging walnut pull cord: **Warm Espresso Dark** (`#1e1b19` / `#ece8e1`) and **Warm Gallery Linen Light** (`#ebe7e1` / `#181615`). Typography: **Onest** (primary sans) + **IBM Plex Mono** (micro-labels & dates).
+Warm-tactile interactive developer portfolio for **Pallavi Gonjari** (Full Stack Developer & Computer Engineer, Pune, India), built with **React 19 + Vite 6** and deployed on **Vercel** at **https://pallavigonjari.vercel.app/**. Dual themes toggle via a persistent hanging walnut pull cord: **Warm Espresso Dark** (`#1e1b19` / `#ece8e1`) and **Warm Gallery Linen Light** (`#ebe7e1` / `#181615`).
 
 ## Tech Stack
-- **Framework**: React 19 + Vite 6 (`base: './'`)
-- **Motion & Scroll**: Framer Motion (pull cord physics, flip notepad, arched door reveals, 3D tiltable/flip-able Developer Card, modals) + Lenis smooth inertia scroll
-- **Icons**: Lucide React
-- **Styling**: Custom modular CSS (`src/styles/tokens.css`, `src/styles/global.css`) with native `color-scheme` sync and full responsive support (`360px–1920px`)
+- **Framework & Build:** React 19, Vite 6 (`base: './'`, ES modules, `manualChunks: { motion: ['framer-motion', 'lenis'] }`)
+- **Motion & UI:** Framer Motion, Lenis smooth inertia scroll, Lucide React
+- **Typography:** Bricolage Grotesque, Instrument Serif (italic accents), IBM Plex Mono
+- **Styling:** `src/styles/tokens.css` & `src/styles/global.css` (native `color-scheme` sync, responsive `360px–1920px`)
+- **Hosting & Routing:** Vercel (`vercel.json` SPA rewrites, scoped caching, security headers) + `public/_redirects`
 
 ## Architecture Layer Map
-- `index.html` — SEO/OG metadata, `PG` SVG favicon, Google Fonts (`Onest`, `IBM Plex Mono`)
-- `public/` — `pallavi_cutout_bw.png` (transparent monochrome cutout from `profile_full.png`), `profile_full.png` (full-color card portrait), `profile_square.jpg`, `Pallavi_Gonjari_Resume.pdf`, `favicon.svg`
-- `backup_static/` — Untouched backup of original static HTML/CSS/JS site (gitignored)
-- `src/data/portfolioData.js` — Single source of truth for verified CV facts, roles, projects, skills, experience, education, certifications, and links
-- `src/components/Navbar.jsx` — Clean single-line nav + live **Pune local time** pill (no `⌘K` button in header)
-- `src/components/ThemePullCord.jsx` — Hanging braided rope + walnut knob toggling Warm Espresso ↔ Warm Linen
-- `src/components/Hero.jsx` & `FlipNotepad.jsx` — Two-tone heading, tilted spiral-bound 1-line flip notepad (`01 / 04`), flush monochrome cutout portrait, `"My developer card"` chip, pill CTAs, 3-column bottom status strip
-- `src/components/ProfileCardModal.jsx` — 3D tiltable & flip-able collectible Developer Card revealing Pallavi's full-color portrait and verified dossier (zero mock scores)
-- `src/components/Projects.jsx` & `CaseStudyModal.jsx` — Rounded-top sheet with 4 arched fluted doors (`GRIEVIO`, `NLP CLASSIFIER`, `LOGISTICS ANALYTICS`, `RESUME & DOSSIER`), brushed brass plaques, borderless ghost-overlay checklists (`pointer-events: none`), and full Case Study modal
-- `src/components/Experience.jsx` — Sticky monumental-year vertical timeline (`2026` → `2025` → `2021`) with glowing sage active dot and dimmed inactive milestones
-- `src/components/Skills.jsx` & `Certifications.jsx` — Balanced 3-col skill switcher (`3+2`, zero percentage bars) + verified credential cards with lightbox
-- `src/components/Contact.jsx` — Grounded dark-espresso footer sheet with `Say hello →`, copy email, GitHub/LinkedIn/LeetCode/Resume, live Pune time, discreet `Ctrl+K` palette trigger, and smart-hiding floating `↑` progress ring
-- `src/components/DevConsole.jsx` — Hidden `Ctrl+K` / `Cmd+K` interactive developer console
+- `index.html` — Title (`Pallavi Gonjari | Full Stack Developer`), canonical/OG/Twitter URLs (`https://pallavigonjari.vercel.app/`), `og-preview.jpg` (`1200×630`), favicon, Apple touch icon, Google Fonts
+- `public/` — `pallavi_cutout_bw.webp`, `pallavi_cutout_color.webp`, `projects/dragonway-*.webp` (4 guest storefront captures), `og-preview.jpg`, `apple-touch-icon.png`, `favicon.svg`, `Pallavi_Gonjari_Resume.pdf`, `_redirects`
+- `src/data/portfolioData.js` — Single source of truth for profile, Dragon Way + 3 open-source projects, 6 skill categories (30 skills), experience/training, education, certifications, and verified links
+- `src/components/Navbar.jsx` & `ThemePullCord.jsx` — Floating soft-glass pill nav + live Pune time + braided walnut pull cord toggling Dark ↔ Light
+- `src/components/Hero.jsx`, `FlipNotepad.jsx`, `PortraitBrushReveal.jsx`, `ThreadsBackground.jsx`, `CustomCursor.jsx` — Asymmetric hero, 3D spiral flip notepad, transparent WebP hover-brush portrait reveal, subtle cursor-reactive threads, calligraphic ribbon cursor
+- `src/components/ProfileCardModal.jsx` — 3D tiltable/flippable Developer Card (`Exp. & Training` stat)
+- `src/components/Projects.jsx`, `MonitorMockup.jsx`, `CaseStudyModal.jsx` — **Dragon Way** featured centerpiece card (ID-based lookup, desktop/mobile WebP mockups, `Live Production` badge, no GitHub link) + 4 arched fluted doors opening dedicated project rooms
+- `src/components/Experience.jsx` — Sticky monumental-year timeline (TechTech Internship, QSpiders Professional Training, B.E. Computer Engineering, HSC)
+- `src/components/Skills.jsx` — **The Gallery Bookshelf**: 6 clothbound hardcover volumes (`I`–`VI`) opening into a 2-page reading spread
+- `src/components/Certifications.jsx` — Verified credential cards with lightbox inspection
+- `src/components/Contact.jsx` — Grounded footer with updated pan-India availability statement, `mailto:`, clipboard copy, social links, dynamic copyright year, floating scroll-progress `↑` button (visible Command Palette button removed)
+- `src/components/DevConsole.jsx` — Hidden `Ctrl+K` / `Cmd+K` accessible command palette (ID-aware project lookup, `label`/`id`/`name` on input)
 
 ## Invariants & Security Rules
-- **Zero mock data**: All metrics (`8.75/10`, `94.13%/96%/99.58%`, `50,000+ records`, `1 Fact + 7 Dims`), links (`linkedin.com/in/pallavigonjari`, `leetcode.com/u/pallavi_1903/`), roles, and certifications are verified against Pallavi's CV and repos.
-- **No React hook-order violations**: All Framer Motion hooks run unconditionally above conditional JSX.
-- **Accessibility & responsiveness**: `prefers-reduced-motion` honored, `color-scheme` matched to theme, zero horizontal overflow at `1440×900` and `390×844`.
+- **Zero mock data:** All metrics, roles, technologies, certifications, and links are verified against Pallavi's CV and live sites; no fabricated claims or sole-ownership claims on Dragon Way.
+- **Privacy & repo hygiene:** No API keys, secrets, `.env` files, or customer PII; `backup_static/`, `node_modules/`, `dist/`, and local scratch images are gitignored.
+- **Caching hygiene:** `immutable` applies only to hashed `/assets/*`; `/index.html` and `/Pallavi_Gonjari_Resume.pdf` revalidate; unhashed images use 24h cache + SWR.
+- **Accessibility & responsiveness:** `prefers-reduced-motion` honored, `Escape` closes modals safely, zero horizontal overflow across `1440×900`, `768×1024`, and `390×844`.
 
 ## Recent Changes
-- **2026-12-23**: Redesigned portfolio in warm-tactile gallery aesthetic (**Warm Espresso ↔ Warm Linen**): hanging walnut pull cord, monochrome cutout portrait (`pallavi_cutout_bw.png`), spiral flip notepad, 3D full-color Developer Card modal, 4 arched fluted brass-plaque project doors, sticky monumental year timeline, balanced Skills/Certifications, and grounded dark-espresso footer. Fixed React #310 hook error in `ProfileCardModal`, doors `pointer-events`, 1-line flip notepad, dark/light scrollbar `color-scheme`, cutout hair fringe, and mobile chip framing — verified in Chrome (`0` console errors).
+- **2027-01-02 (`92ae28f`)**: Removed visible Command Palette button from footer (kept `Ctrl+K` shortcut hidden).
+- **2027-01-02 (`324d970`)**: Configured permanent `https://pallavigonjari.vercel.app/` canonical/OG/Twitter URLs, updated QSpiders to `Python Full Stack Development Trainee` (`Professional Training`), and updated pan-India availability text.
+- **2027-01-01 (`bf586b6`)**: Added Dragon Way (`01`) industry showcase + ID-based lookups, updated 6-volume/30-skill bookshelf & resume PDF, converted hero cutouts to transparent WebP (`dist/` `10.17 MB` → `1.71 MB`), generated `og-preview.jpg` & icons, added `vercel.json`/`_redirects`, fixed mobile pull-cord overlap, console input labeling, and dynamic copyright year.
+- **2026-12-23 (`b279ea8`)**: Initial warm-tactile gallery portfolio push (`Warm Espresso ↔ Warm Linen`, pull cord, flip notepad, arched project doors, bookshelf, resume).
