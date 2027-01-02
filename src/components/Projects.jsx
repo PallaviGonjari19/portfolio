@@ -82,7 +82,7 @@ const DOOR_ITEMS = [
     project: null,
     checklist: [
       'B.E. Computer Engineering, SPPU (8.75 / 10 CGPA)',
-      'Internships at TechTech IT Services & Qspiders, Wakad',
+      'Internship at TechTech IT Services & Training at QSpiders, Wakad',
       'Python, Django, DRF, React.js, Flask, SQL & Tableau',
       'Google Data Analytics & Udemy Tableau certifications',
       'Downloadable single-file PDF resume ready',

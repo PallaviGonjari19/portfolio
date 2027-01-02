@@ -162,7 +162,7 @@ export default function ProfileCardModal({ open, onClose }) {
                     <div>
                       <Briefcase size={16} />
                       <strong>{EXPERIENCE.length}</strong>
-                      <span>Internships</span>
+                      <span>Exp. & Training</span>
                     </div>
                     <div>
                       <Award size={16} />

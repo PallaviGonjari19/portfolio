@@ -7,7 +7,7 @@ const MILESTONES = [
   {
     id: 'techtech',
     year: '2026',
-    period: 'JUL 2026 — PRESENT',
+    period: 'JUL 2026 — PRESENT · INTERNSHIP',
     title: EXPERIENCE[0].role,
     org: `${EXPERIENCE[0].company} · ${EXPERIENCE[0].location}`,
     points: EXPERIENCE[0].responsibilities,
@@ -15,7 +15,7 @@ const MILESTONES = [
   {
     id: 'qspiders',
     year: '2025',
-    period: 'OCT 2025 — JUL 2026',
+    period: 'OCT 2025 — JUL 2026 · PROFESSIONAL TRAINING',
     title: EXPERIENCE[1].role,
     org: `${EXPERIENCE[1].company} · ${EXPERIENCE[1].location}`,
     points: EXPERIENCE[1].responsibilities,

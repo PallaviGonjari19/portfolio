@@ -440,12 +440,12 @@ export const EXPERIENCE = [
     id: 'qspiders',
     period: 'Oct 2025 — Jul 2026',
     yearDisplay: '2025',
-    role: 'Python Full Stack Development Intern',
-    type: 'Internship',
-    company: 'Qspiders, Wakad',
+    role: 'Python Full Stack Development Trainee',
+    type: 'Professional Training',
+    company: 'QSpiders, Wakad',
     location: 'Pune, India',
     summary:
-      'Built full-stack web modules pairing Python, Django, and DRF backends with responsive interfaces, SQL CRUD workflows, and Postman-verified REST APIs.',
+      'Completed intensive professional training in full-stack development, building Python, Django, and DRF modules with responsive interfaces, SQL CRUD workflows, and Postman-verified REST APIs.',
     responsibilities: [
       'Built Python backend modules and RESTful endpoints using Django and Django REST Framework.',
       'Developed responsive HTML5, CSS3, and JavaScript interfaces connected directly to backend APIs.',

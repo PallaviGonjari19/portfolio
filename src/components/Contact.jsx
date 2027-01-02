@@ -72,8 +72,8 @@ export default function Contact({ onOpenConsole, onNavigate }) {
               <span className="fs-muted">Let&rsquo;s make it happen.</span>
             </h2>
             <p className="fs-sub">
-              Open to full-time software engineering, full-stack (Python / Django / React),
-              and applied ML opportunities in Pune or remote.
+              Open to full-time opportunities in Software Engineering, Python Development and
+              Full Stack Development across India. Available for relocation and remote opportunities.
             </p>
 
             <div className="fs-ctas">
