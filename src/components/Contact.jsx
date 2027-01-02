@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUp, Check, Copy, Mail, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export default function Contact({ onOpenConsole, onNavigate }) {
+export default function Contact({ onNavigate }) {
   const [copied, setCopied] = useState(false);
   const [timeText, setTimeText] = useState('');
   const [scrollPct, setScrollPct] = useState(0);
@@ -157,11 +157,6 @@ export default function Contact({ onOpenConsole, onNavigate }) {
                 <Mail size={14} />
                 <span>{PROFILE.email}</span>
               </a>
-              <button type="button" className="fsd-console" onClick={onOpenConsole}>
-                <Terminal size={13} />
-                <span>Command palette</span>
-                <kbd>Ctrl+K</kbd>
-              </button>
             </div>
           </div>
 
