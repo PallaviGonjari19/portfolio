@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 
 import Navbar from './components/Navbar';
+import Preloader from './components/Preloader';
 import ThemePullCord from './components/ThemePullCord';
 import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
@@ -81,6 +82,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Preloader />
       <CustomCursor />
       <Navbar onNavigate={handleNavigate} />
       <ThemePullCord theme={theme} onToggle={toggleTheme} />
@@ -98,7 +100,6 @@ export default function App() {
       </main>
 
       <Contact
-        onOpenConsole={() => setConsoleOpen(true)}
         onNavigate={handleNavigate}
       />
 
